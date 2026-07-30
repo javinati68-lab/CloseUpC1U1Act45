@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Close Up C1 Unit 1 Activity 5</title>
+    
+    <!-- Fonts: Inter for easy reading, Space Grotesk for a modern/futuristic touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind Configuration for Custom Colors and Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brightBlue: '#00d2ff',
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(0, 210, 255, 0.5)',
+                        'neon-strong': '0 0 20px rgba(0, 210, 255, 0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base application styles */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Mandatory bright blue outline for inputs, boxes, and options */
+        .bright-blue-outline {
+            border: 2px solid #00d2ff !important;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            background-color: transparent;
+        }
+        
+        .bright-blue-outline:focus {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.7);
+        }
+
+        /* Customizing the date picker calendar icon to be highly visible */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5) sepia(1) saturate(5) hue-rotate(175deg); /* Turns the icon bright blue */
+            transform: scale(1.5);
+            margin-right: 10px;
+        }
+        
+        .dark input[type="date"]::-webkit-calendar-picker-indicator {
+             filter: invert(0.8) sepia(1) saturate(10) hue-rotate(175deg);
+        }
+
+        /* Styling for radio options to look futuristic */
+        .option-label {
+            display: block;
+            cursor: pointer;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border: 2px solid #00d2ff;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-label:hover {
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+            background-color: rgba(0, 210, 255, 0.05);
+        }
+
+        .option-label input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Highlight selected radio option */
+        .option-label input[type="radio"]:checked ~ .option-bg {
+            background-color: rgba(0, 210, 255, 0.2);
+            box-shadow: inset 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        .option-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            transition: all 0.3s;
+        }
+
+        /* Activity container transitions */
+        .activity-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .activity-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Futuristic Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Media container ensuring correct fit without distortion */
+        .media-container img, .media-container video {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            border: 2px solid #00d2ff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-slate-100 min-h-screen antialiased">
+
+    <!-- Progress Bar (Sticky Top) -->
+    <div class="fixed top-0 left-0 w-full h-2 bg-gray-300 dark:bg-gray-700 z-50">
+        <div id="progress-bar" class="h-full bg-brightBlue transition-all duration-300 w-0 shadow-neon"></div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="max-w-5xl mx-auto px-4 py-10 pt-16">
+        
+        <!-- Header Section -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6 glass-panel p-6 rounded-2xl shadow-lg relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-brightBlue rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+            
+            <div class="z-10">
+                <h1 class="font-display text-2xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Mr. Rocha’s English Class
+                </h1>
+                <h2 class="font-display text-lg md:text-xl text-brightBlue mt-2 font-semibold">
+                    Close Up C1 Unit 1 Activity 5
+                </h2>
+            </div>
+            
+            <!-- Controls (Dark Mode Toggle) -->
+            <div class="z-10">
+                <button id="theme-toggle" class="p-3 rounded-full bright-blue-outline bg-white dark:bg-slate-800 text-slate-800 dark:text-white hover:shadow-neon flex items-center justify-center transition-all">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Student Info -->
+        <div class="glass-panel p-6 rounded-xl shadow-md mb-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label for="student-name" class="block text-sm font-semibold mb-2 uppercase tracking-wider text-slate-500 dark:text-slate-400">Student Name</label>
+                <input type="text" id="student-name" placeholder="Enter your full name" class="w-full p-4 text-lg bright-blue-outline text-slate-900 dark:text-white dark:bg-slate-800 placeholder-slate-400">
+            </div>
+            <div>
+                <label for="student-date" class="block text-sm font-semibold mb-2 uppercase tracking-wider text-slate-500 dark:text-slate-400">Select Date</label>
+                <input type="date" id="student-date" class="w-full p-4 text-lg bright-blue-outline text-slate-900 dark:text-white dark:bg-slate-800">
+            </div>
+        </div>
+
+        <!-- Syllabus / Context Area -->
+        <div class="glass-panel p-6 rounded-xl shadow-md mb-8 border-l-4 border-l-brightBlue">
+            <h3 class="font-display text-xl font-bold mb-4">Unit 1: Scaling the Heights</h3>
+            <ul class="list-disc pl-5 space-y-2 text-sm md:text-base opacity-90">
+                <li><span class="font-semibold text-brightBlue">Reading:</span> article, multiple matching</li>
+                <li><span class="font-semibold text-brightBlue">Vocabulary:</span> success-related vocabulary, phrasal verbs, prepositions, collocations & expressions</li>
+                <li><span class="font-semibold text-brightBlue">Grammar:</span> review of present & past tenses, used to & would</li>
+                <li><span class="font-semibold text-brightBlue">Listening:</span> multiple-choice questions</li>
+                <li><span class="font-semibold text-brightBlue">Speaking:</span> talking about achievements, challenges, overcoming obstacles, comparing photographs, dealing with all parts of the question</li>
+                <li><span class="font-semibold text-brightBlue">Writing:</span> reference, positive presentation, character description, skills and experience; explaining a candidate's suitability</li>
+            </ul>
+        </div>
+
+        <!-- Media Section (Image and Video Side by Side) -->
+        <div class="media-container grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <!-- Provided as instructions: image1 and video1 in the same folder -->
+            <div class="relative group rounded-xl overflow-hidden shadow-lg bg-black flex items-center justify-center">
+                <div class="absolute inset-0 bg-brightBlue opacity-0 group-hover:opacity-10 transition-opacity z-10 pointer-events-none"></div>
+                <img src="image1.jpg" alt="Activity Reference Image 1" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/00d2ff?text=image1.jpg';">
+            </div>
+            <div class="relative group rounded-xl overflow-hidden shadow-lg bg-black flex items-center justify-center">
+                 <div class="absolute inset-0 bg-brightBlue opacity-0 group-hover:opacity-10 transition-opacity z-10 pointer-events-none"></div>
+                 <video src="video1.mp4" controls class="w-full h-full object-cover">
+                     Your browser does not support the video tag.
+                 </video>
+                 <!-- Fallback visual if video file is missing locally -->
+                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="z-index:-1;">
+                     <img src="https://placehold.co/600x400/0f172a/00d2ff?text=video1.mp4" alt="video placeholder" class="w-full h-full opacity-50">
+                 </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-8">
+            <h2 class="font-display text-2xl font-bold text-slate-800 dark:text-slate-100">Writing Skills Development: Professional Job Reference</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Complete the 8 tasks below based on the reference PDF module. Each task contains 8 questions.</p>
+        </div>
+
+        <!-- ACTIVITY SECTIONS -->
+        <div id="activities-container" class="relative min-h-[400px]">
+            <!-- Dynamically populated by JavaScript to hold all 64 questions across 8 activities -->
+        </div>
+
+        <!-- Global Navigation Controls -->
+        <div class="mt-8 flex justify-center w-full" id="global-next-container">
+            <button id="next-btn" onclick="navigate(1)" class="px-10 py-4 bg-brightBlue text-slate-900 rounded-xl font-bold text-lg shadow-neon-strong hover:scale-105 transition-transform w-full md:w-auto">
+                Next Activity <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button id="submit-btn" onclick="submitTest()" class="hidden px-10 py-4 bg-green-500 text-white rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform bright-blue-outline w-full md:w-auto">
+                Submit & View Results
+            </button>
+        </div>
+
+        <!-- Results Dashboard (Hidden initially) -->
+        <div id="results-dashboard" class="hidden mt-12 glass-panel p-8 rounded-3xl shadow-2xl border-t-4 border-t-brightBlue">
+            <div class="text-center mb-10">
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brightBlue to-blue-500">Performance Analytics</h2>
+                <p class="text-lg mt-3" id="results-student-info"></p>
+                <div class="inline-block mt-4 px-6 py-3 rounded-full bg-slate-800 text-white font-bold text-2xl shadow-neon" id="overall-score-display">
+                    Score: 0/8
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Recommendations Section -->
+                <div>
+                    <h3 class="font-display text-2xl font-semibold mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-brightBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        Targeted Recommendations
+                    </h3>
+                    <div class="space-y-4 max-h-96 overflow-y-auto pr-2" id="recommendations-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="flex flex-col items-center justify-center p-4 bg-white dark:bg-slate-800 rounded-xl shadow-inner bright-blue-outline">
+                     <h3 class="font-display text-xl font-semibold mb-4 text-center w-full">Activity Breakdown (Scores out of 8)</h3>
+                     <div class="w-full h-64 relative">
+                         <canvas id="resultsChart"></canvas>
+                     </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                <button onclick="location.reload()" class="px-8 py-3 bg-transparent border-2 border-brightBlue text-brightBlue hover:bg-brightBlue hover:text-slate-900 rounded-lg font-bold transition-colors shadow-neon">
+                    Restart Module
+                </button>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // --- State Management ---
+        const totalActivities = 8;
+        let currentActivity = 1;
+        let answeredQuestions = Array(totalActivities).fill(false);
+        let userScore = 0; // Out of 64
+        let taskScores = Array(totalActivities).fill(0); // Holds score (0-8) for each task
+        
+        // --- Question Data (8 Questions per Activity = 64 Total) ---
+        const activityData = [
+            {
+                title: "Setting the Professional Tone",
+                description: "A job reference must stay objective and professional. Select the best Standard Edited English revision for each casual phrase.",
+                questions: [
+                    { text: "1. 'He's a great guy and totally gets the job done.'", type: "radio", correct: "b", explanation: "Standard Edited English avoids slang and stays objective.", options: [{ val: "a", label: "He's super reliable and finishes work." }, { val: "b", label: "He is a diligent worker who consistently meets deadlines." }, { val: "c", label: "He always gets his stuff done right." }] },
+                    { text: "2. 'She never flakes on her shifts.'", type: "radio", correct: "a", explanation: "'Flakes' is slang. 'Highly reliable' is professional.", options: [{ val: "a", label: "She is highly reliable and punctual." }, { val: "b", label: "She never bails on work." }, { val: "c", label: "She is good at showing up." }] },
+                    { text: "3. 'They totally crushed it running the fundraiser.'", type: "radio", correct: "c", explanation: "Use precise verbs like 'exceeded expectations' instead of idioms.", options: [{ val: "a", label: "They did an awesome job at the fundraiser." }, { val: "b", label: "They were the best at the fundraiser." }, { val: "c", label: "They successfully exceeded targets managing the fundraiser." }] },
+                    { text: "4. 'He's super chill under pressure.'", type: "radio", correct: "b", explanation: "'Super chill' is too conversational for a formal document.", options: [{ val: "a", label: "He doesn't freak out when things get hard." }, { val: "b", label: "He remains calm and focused under pressure." }, { val: "c", label: "He is a relaxed dude." }] },
+                    { text: "5. 'She's awesome at fixing computer stuff real quick.'", type: "radio", correct: "c", explanation: "Professional writing specifies skills (e.g., 'technical troubleshooting').", options: [{ val: "a", label: "She fixes PCs fast." }, { val: "b", label: "She is great at IT." }, { val: "c", label: "She demonstrates strong technical troubleshooting skills." }] },
+                    { text: "6. 'He was the boss of the new kids.'", type: "radio", correct: "a", explanation: "'Managed' or 'Mentored' is more precise than 'boss of'.", options: [{ val: "a", label: "He effectively mentored junior staff members." }, { val: "b", label: "He was in charge of the newbies." }, { val: "c", label: "He bossed the new workers around." }] },
+                    { text: "7. 'She knows her stuff when it comes to math.'", type: "radio", correct: "b", explanation: "'Possesses extensive expertise' sounds authoritative and formal.", options: [{ val: "a", label: "She is really smart at math." }, { val: "b", label: "She possesses extensive expertise in mathematics." }, { val: "c", label: "She is a math genius." }] },
+                    { text: "8. 'He always helps out.'", type: "radio", correct: "a", explanation: "'Frequently assists' is formal Standard Edited English.", options: [{ val: "a", label: "He frequently assists his colleagues." }, { val: "b", label: "He is always lending a hand." }, { val: "c", label: "He backs everyone up." }] }
+                ]
+            },
+            {
+                title: "Vocabulary Focus",
+                description: "Review the lesson vocabulary, then select the exact term that matches the definition.",
+                showVocab: true,
+                questions: Array(8).fill().map((_, i) => ({
+                    text: [
+                        "1. Which word means 'special skill or knowledge'?",
+                        "2. Which word means 'a high degree of competence'?",
+                        "3. Which word means 'fluent in two languages'?",
+                        "4. Which word replaces 'was the leader of'?",
+                        "5. Which word is a professional replacement for 'helped'?",
+                        "6. Which word means 'wishing to do what is right, carefully'?",
+                        "7. Which word means 'able to adjust to new conditions'?",
+                        "8. Which word describes someone 'trustworthy to complete tasks'?"
+                    ][i],
+                    type: "select",
+                    correct: ["expertise", "proficiency", "bilingual", "coordinated", "mentored", "conscientious", "adaptable", "dependable"][i],
+                    explanation: "Refer to the vocabulary focus box to verify definitions.",
+                    options: [
+                        { val: "expertise", label: "Expertise" }, { val: "proficiency", label: "Proficiency" },
+                        { val: "bilingual", label: "Bilingual" }, { val: "coordinated", label: "Coordinated" },
+                        { val: "mentored", label: "Mentored" }, { val: "conscientious", label: "Conscientious" },
+                        { val: "adaptable", label: "Adaptable" }, { val: "dependable", label: "Dependable / Reliable" }
+                    ]
+                }))
+            },
+            {
+                title: "The 'Prove It' Character-Trait Game",
+                description: "Good writing shows rather than tells. Identify the sentence that effectively 'proves' the trait.",
+                questions: [
+                    { text: "1. Prove: HELPFUL", type: "radio", correct: "b", explanation: "Action: volunteering to train members.", options: [{ val: "a", label: "She is very helpful around the office." }, { val: "b", label: "She volunteered to train three new members of our debate team." }] },
+                    { text: "2. Prove: RELIABLE", type: "radio", correct: "a", explanation: "Action: maintained 100% attendance.", options: [{ val: "a", label: "He maintained 100% attendance over two years." }, { val: "b", label: "He is a reliable guy you can count on." }] },
+                    { text: "3. Prove: ADAPTABLE", type: "radio", correct: "b", explanation: "Action: redesigned the paper when budget was cut.", options: [{ val: "a", label: "She adapts well to changes." }, { val: "b", label: "When the budget was cut, she redesigned the paper as a digital edition." }] },
+                    { text: "4. Prove: INDUSTRIOUS", type: "radio", correct: "b", explanation: "Action: worked overtime.", options: [{ val: "a", label: "He is a very hard worker." }, { val: "b", label: "He worked overtime for three weeks to ensure the project launched early." }] },
+                    { text: "5. Prove: CONSCIENTIOUS", type: "radio", correct: "a", explanation: "Action: double-checked reports.", options: [{ val: "a", label: "She double-checked all financial reports, finding and fixing two minor errors." }, { val: "b", label: "She is conscientious about her work." }] },
+                    { text: "6. Prove: BILINGUAL", type: "radio", correct: "b", explanation: "Action: communicated directly with clients.", options: [{ val: "a", label: "He is fluent in two languages." }, { val: "b", label: "He smoothly translated documents for our Spanish-speaking clients." }] },
+                    { text: "7. Prove: EXPERT", type: "radio", correct: "a", explanation: "Action: resolved server outages.", options: [{ val: "a", label: "She successfully resolved three complex server outages in under an hour." }, { val: "b", label: "She is an expert in IT." }] },
+                    { text: "8. Prove: RESOURCEFUL", type: "radio", correct: "b", explanation: "Action: found a cheaper alternative.", options: [{ val: "a", label: "He is very resourceful." }, { val: "b", label: "He saved the club $200 by sourcing alternative materials." }] }
+                ]
+            },
+            {
+                title: "Action Verb Power-Up",
+                description: "References are stronger with action verbs. Select the precise action verb to replace the weak phrase.",
+                questions: Array(8).fill().map((_, i) => ({
+                    text: [
+                        "1. Replace: 'was the leader of'", "2. Replace: 'helped'", "3. Replace: 'made better'",
+                        "4. Replace: 'created'", "5. Replace: 'was in charge of'", "6. Replace: 'supported'",
+                        "7. Replace: 'upgraded'", "8. Replace: 'started'"
+                    ][i],
+                    type: "select",
+                    correct: ["coordinated", "assisted", "enhanced", "designed", "managed", "mentored", "streamlined", "launched"][i],
+                    explanation: "Choose the precise, professional verb from the Action-Verb bank.",
+                    options: [
+                        { val: "coordinated", label: "Coordinated / Directed" }, { val: "assisted", label: "Assisted" },
+                        { val: "enhanced", label: "Enhanced" }, { val: "designed", label: "Designed / Developed" },
+                        { val: "managed", label: "Managed" }, { val: "mentored", label: "Mentored / Guided" },
+                        { val: "streamlined", label: "Streamlined" }, { val: "launched", label: "Launched" }
+                    ]
+                }))
+            },
+            {
+                title: "Analyzing the Blueprint Structure",
+                description: "A logical structure puts important information first. Answer the structural questions based on the lesson.",
+                questions: [
+                    { text: "1. What punctuation is required after a formal business salutation (e.g., Dear Mr. Smith)?", type: "radio", correct: "b", explanation: "Formal business letters use a colon.", options: [{val:"a", label:"Comma"}, {val:"b", label:"Colon"}, {val:"c", label:"Semi-colon"}] },
+                    { text: "2. What is the primary focus of the Introduction paragraph?", type: "radio", correct: "a", explanation: "Intro covers who you are and years known.", options: [{val:"a", label:"Who you are and how long you've known them"}, {val:"b", label:"Their specific skills"}, {val:"c", label:"Your final recommendation"}] },
+                    { text: "3. What belongs in Main Paragraph 2?", type: "radio", correct: "b", explanation: "Para 2 links their skills to the job.", options: [{val:"a", label:"General character traits"}, {val:"b", label:"Skills connected directly to the job role"}, {val:"c", label:"The sign-off"}] },
+                    { text: "4. Where do you place your best evidence (names and numbers)?", type: "radio", correct: "b", explanation: "Evidence proves the skills and traits in the middle paragraphs.", options: [{val:"a", label:"Introduction"}, {val:"b", label:"Main Body Paragraphs"}, {val:"c", label:"Conclusion"}] },
+                    { text: "5. What is the focus of the Selection/Fit paragraph?", type: "radio", correct: "a", explanation: "It explains why they suit the organization.", options: [{val:"a", label:"Explaining why they fit the organization"}, {val:"b", label:"Listing all their previous jobs"}, {val:"c", label:"Greeting the reader"}] },
+                    { text: "6. What is the primary goal of the Conclusion?", type: "radio", correct: "c", explanation: "Provide a clear, final recommendation statement.", options: [{val:"a", label:"To list one more skill"}, {val:"b", label:"To say goodbye"}, {val:"c", label:"To provide a clear, final recommendation"}] },
+                    { text: "7. Which sign-off is best if you KNOW the person's name (e.g., Dear Ms. Jones:)?", type: "radio", correct: "a", explanation: "Use 'Sincerely' if you know the name.", options: [{val:"a", label:"Sincerely, / Yours sincerely,"}, {val:"b", label:"Yours faithfully,"}, {val:"c", label:"Best wishes,"}] },
+                    { text: "8. Which sign-off is best if you DO NOT know the name (e.g., To Whom It May Concern:)?", type: "radio", correct: "b", explanation: "Use 'Faithfully' if the name is unknown.", options: [{val:"a", label:"Sincerely,"}, {val:"b", label:"Yours faithfully,"}, {val:"c", label:"Cheers,"}] }
+                ]
+            },
+            {
+                title: "The RENNS Review Test",
+                description: "We use the RENNS test to ensure paragraphs carry enough specific detail.",
+                questions: [
+                    { text: "1. What does the 'R' in RENNS stand for?", type: "radio", correct: "a", explanation: "R stands for Reasons.", options: [{val:"a", label:"Reasons"}, {val:"b", label:"Results"}, {val:"c", label:"Reviews"}] },
+                    { text: "2. What does the 'E' in RENNS stand for?", type: "radio", correct: "c", explanation: "E stands for Examples.", options: [{val:"a", label:"Evidence"}, {val:"b", label:"Edits"}, {val:"c", label:"Examples"}] },
+                    { text: "3. What does the first 'N' in RENNS stand for?", type: "radio", correct: "b", explanation: "N stands for Names.", options: [{val:"a", label:"Nouns"}, {val:"b", label:"Names"}, {val:"c", label:"Notes"}] },
+                    { text: "4. What does the second 'N' in RENNS stand for?", type: "radio", correct: "a", explanation: "N stands for Numbers.", options: [{val:"a", label:"Numbers"}, {val:"b", label:"Nuance"}, {val:"c", label:"Networks"}] },
+                    { text: "5. What does the 'S' in RENNS stand for?", type: "radio", correct: "c", explanation: "S stands for Senses.", options: [{val:"a", label:"Statements"}, {val:"b", label:"Skills"}, {val:"c", label:"Senses"}] },
+                    { text: "6. Identify the RENNS 'Number' in this sentence: 'Managed a team of 5.'", type: "radio", correct: "a", explanation: "'5' is the specific number.", options: [{val:"a", label:"5"}, {val:"b", label:"Team"}, {val:"c", label:"Managed"}] },
+                    { text: "7. Identify the RENNS 'Name' in this sentence: 'She worked at Bright Path Solutions.'", type: "radio", correct: "b", explanation: "'Bright Path Solutions' is the specific name.", options: [{val:"a", label:"Worked"}, {val:"b", label:"Bright Path Solutions"}, {val:"c", label:"She"}] },
+                    { text: "8. Which sentence is richer in RENNS detail?", type: "radio", correct: "b", explanation: "The second option contains names (library) and numbers (300).", options: [{val:"a", label:"She did a lot of work organizing the room."}, {val:"b", label:"As library monitor, she reshelved over 300 books weekly."}] }
+                ]
+            },
+            {
+                title: "Final Edit: Tense Consistency",
+                description: "Fill in the blank with the correct verb tense. Rule: Past tense for previous experience; present tense for current qualities.",
+                questions: Array(8).fill().map((_, i) => ({
+                    text: [
+                        "1. When describing previous job duties, use ________ tense.",
+                        "2. When describing a person's ongoing character traits, use ________ tense.",
+                        "3. 'Last year, she [manage] a team.' -> She ________",
+                        "4. 'He [be] a highly adaptable person.' -> He ________",
+                        "5. 'They [design] the new website in 2022.' -> They ________",
+                        "6. 'She [have] my highest recommendation.' -> She ________",
+                        "7. 'He [mentor] three students last semester.' -> He ________",
+                        "8. 'She [be] bilingual.' -> She ________"
+                    ][i],
+                    type: "select",
+                    correct: ["past", "present", "managed", "is", "designed", "has", "mentored", "is"][i],
+                    explanation: "Apply past tense for finished actions, present for current/ongoing truths.",
+                    options: [
+                        { val: "past", label: "Past" }, { val: "present", label: "Present" },
+                        { val: "managed", label: "Managed" }, { val: "is", label: "Is" },
+                        { val: "designed", label: "Designed" }, { val: "has", label: "Has" },
+                        { val: "mentored", label: "Mentored" }
+                    ]
+                }))
+            },
+            {
+                title: "Common Mistakes to Avoid",
+                description: "Identify the critical error made in each sample sentence or action based on the checklist.",
+                questions: [
+                    { text: "1. 'He's gonna be an awesome worker.'", type: "radio", correct: "a", explanation: "Uses slang and contractions.", options: [{val:"a", label:"Slang & Contractions"}, {val:"b", label:"Wrong Closing"}, {val:"c", label:"Missing Numbers"}] },
+                    { text: "2. 'She is a very helpful person.'", type: "radio", correct: "b", explanation: "Telling, not showing (no specific action).", options: [{val:"a", label:"Inconsistent Tense"}, {val:"b", label:"Telling, not Showing"}, {val:"c", label:"Slang"}] },
+                    { text: "3. 'He managed a team and increased sales.'", type: "radio", correct: "c", explanation: "Lacks numbers/details (how big a team? how much sales?).", options: [{val:"a", label:"Wrong Closing"}, {val:"b", label:"Slang"}, {val:"c", label:"No Names or Numbers (Vague)"}] },
+                    { text: "4. 'Dear Mr. Smith,'", type: "radio", correct: "b", explanation: "Business letters require a colon.", options: [{val:"a", label:"Slang"}, {val:"b", label:"Comma instead of Colon"}, {val:"c", label:"Inconsistent Tense"}] },
+                    { text: "5. 'Best wishes, Mr. Rocha'", type: "radio", correct: "a", explanation: "'Best wishes' is informal. Use Sincerely.", options: [{val:"a", label:"Wrong/Informal Closing"}, {val:"b", label:"Missing Numbers"}, {val:"c", label:"Telling, not Showing"}] },
+                    { text: "6. 'She was helping customers and is a good leader.'", type: "radio", correct: "b", explanation: "Mixed/inconsistent tenses.", options: [{val:"a", label:"Slang"}, {val:"b", label:"Inconsistent Tense"}, {val:"c", label:"Comma instead of Colon"}] },
+                    { text: "7. 'He is a great guy.'", type: "radio", correct: "c", explanation: "Vague statement. Needs specific evidence.", options: [{val:"a", label:"Inconsistent Tense"}, {val:"b", label:"Wrong Closing"}, {val:"c", label:"Being Vague"}] },
+                    { text: "8. 'I think he might be okay for the job.'", type: "radio", correct: "a", explanation: "Not a strong, confident recommendation.", options: [{val:"a", label:"Weak Conclusion / Not Confident"}, {val:"b", label:"Missing Numbers"}, {val:"c", label:"Slang"}] }
+                ]
+            }
+        ];
+
+        // 8 Specific recommendations mapped to each task
+        const recommendations = [
+            "Task 1 (Tone): Review the 'Setting the Professional Tone' section. Practice rewriting casual statements into formal, objective language.",
+            "Task 2 (Vocabulary): Strengthen your business vocabulary. Review the Action-Verb bank and learn distinctions between words like expertise and proficiency.",
+            "Task 3 (Prove It): Practice the 'Show, Don't Tell' rule. Every time you list a character trait, immediately write a follow-up sentence proving it with an action.",
+            "Task 4 (Action Verbs): Stop using 'be' verbs (was, is) or weak verbs (helped, made). Replace them with powerful verbs like coordinated, enhanced, or managed.",
+            "Task 5 (Structure): Memorize the logical flow of a reference letter: Intro -> Skills -> Character/Evidence -> Selection/Fit -> Conclusion.",
+            "Task 6 (RENNS Check): Apply the RENNS test (Reasons, Examples, Names, Numbers, Senses) to all your formal writing to guarantee specificity.",
+            "Task 7 (Grammar): Pay close attention to tense consistency. Proofread specifically to ensure past events use past tense and ongoing traits use present.",
+            "Task 8 (Avoid Mistakes): Create a pre-submission checklist based on common errors (vague claims, slang, missing numbers) and review your drafts against it."
+        ];
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderActivities();
+            updateUI();
+            
+            // Dark Mode Logic
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                lightIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', function() {
+                darkIcon.classList.toggle('hidden');
+                lightIcon.classList.toggle('hidden');
+                
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                } else {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
+                }
+                
+                if(window.resultsChartInstance) submitTest(false);
+            });
+        });
+
+        function renderActivities() {
+            const container = document.getElementById('activities-container');
+            container.innerHTML = ''; // Clear container
+            
+            activityData.forEach((act, actIndex) => {
+                const section = document.createElement('div');
+                section.className = `activity-section glass-panel p-6 md:p-8 rounded-2xl shadow-lg`;
+                section.id = `task-${actIndex + 1}`;
+                
+                let html = `
+                    <div class="mb-6">
+                        <span class="inline-block py-1 px-3 rounded-full bg-brightBlue/20 text-brightBlue font-bold text-sm mb-3">Task ${actIndex + 1} of 8</span>
+                        <h3 class="font-display text-xl md:text-2xl font-semibold">${act.title}</h3>
+                        <p class="mt-2 opacity-80">${act.description}</p>
+                    </div>
+                `;
+                
+                if(act.showVocab) {
+                    html += `
+                        <div class="mb-6 p-5 bg-brightBlue/10 border-l-4 border-brightBlue rounded-xl shadow-inner">
+                            <h4 class="font-display font-bold text-lg mb-3 flex items-center"><svg class="w-5 h-5 mr-2 text-brightBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg> Lesson Vocabulary Focus</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                <div><span class="font-bold text-brightBlue">Expertise:</span> special skill or knowledge</div>
+                                <div><span class="font-bold text-brightBlue">Proficiency:</span> a high degree of competence</div>
+                                <div><span class="font-bold text-brightBlue">Bilingual:</span> fluent in two languages</div>
+                                <div><span class="font-bold text-brightBlue">Coordinated:</span> led a group or project</div>
+                                <div><span class="font-bold text-brightBlue">Administered / Managed:</span> oversaw operations</div>
+                                <div><span class="font-bold text-brightBlue">Reliable / Dependable:</span> trustworthy to complete tasks</div>
+                                <div><span class="font-bold text-brightBlue">Conscientious:</span> wishing to do what is right, carefully</div>
+                                <div><span class="font-bold text-brightBlue">Adaptable:</span> able to adjust to new conditions</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                html += `<div class="space-y-6">`;
+                
+                act.questions.forEach((q, qIndex) => {
+                    html += `
+                    <div class="p-5 rounded-xl bg-white dark:bg-slate-800/50 border-2 border-transparent focus-within:border-brightBlue transition-colors shadow-sm">
+                        <p class="font-medium mb-4 text-base md:text-lg">${q.text}</p>
+                    `;
+                    
+                    if (q.type === 'radio') {
+                        html += `<div class="space-y-3" id="options-group-${actIndex}-${qIndex}">`;
+                        q.options.forEach((opt, optIndex) => {
+                            html += `
+                            <label class="option-label text-sm md:text-base mb-0">
+                                <input type="radio" name="q_${actIndex}_${qIndex}" value="${opt.val}">
+                                <span class="option-bg"></span>
+                                <span class="relative z-10">${opt.label}</span>
+                            </label>`;
+                        });
+                        html += `</div>`;
+                    } else if (q.type === 'select') {
+                        html += `
+                        <select name="q_${actIndex}_${qIndex}" class="w-full p-4 text-base bright-blue-outline text-slate-900 dark:text-white dark:bg-slate-700 appearance-none cursor-pointer bg-slate-50">
+                            <option value="" disabled selected>Select the best option...</option>
+                            ${q.options.map(opt => `<option value="${opt.val}">${opt.label}</option>`).join('')}
+                        </select>`;
+                    }
+                    
+                    html += `
+                        <div id="fb_${actIndex}_${qIndex}" class="hidden"></div>
+                    </div>`;
+                });
+                
+                html += `</div>
+                    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4">
+                        ${actIndex > 0 ? `<button onclick="navigate(-1)" class="w-full md:w-auto px-6 py-3 bg-transparent border-2 border-slate-300 dark:border-slate-600 rounded-lg font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Go Back</button>` : '<div></div>'}
+                        <button id="btn-check-${actIndex}" onclick="checkActivityAnswers(${actIndex})" class="w-full md:w-auto px-8 py-3 bg-slate-800 dark:bg-white text-white dark:text-slate-900 rounded-lg font-bold shadow-neon hover:scale-105 transition-transform bright-blue-outline">Check Answers (Task ${actIndex + 1})</button>
+                    </div>
+                    <div id="feedback-main-${actIndex}" class="hidden mt-6"></div>
+                `;
+                
+                section.innerHTML = html;
+                container.appendChild(section);
+            });
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.activity-section').forEach((el, index) => {
+                if (index + 1 === currentActivity) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+
+            const progress = (currentActivity / totalActivities) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (currentActivity === totalActivities) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function navigate(direction) {
+            currentActivity += direction;
+            if (currentActivity < 1) currentActivity = 1;
+            if (currentActivity > totalActivities) currentActivity = totalActivities;
+            
+            updateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkActivityAnswers(actIndex) {
+            if (answeredQuestions[actIndex]) return;
+
+            const data = activityData[actIndex];
+            let allAnswered = true;
+            
+            // Validation Pass: Check if all 8 questions have an answer
+            for (let qIndex = 0; qIndex < 8; qIndex++) {
+                const inputs = document.getElementsByName(`q_${actIndex}_${qIndex}`);
+                let answered = false;
+                if (inputs[0].type === 'radio') {
+                    for (let i of inputs) if (i.checked) answered = true;
+                } else {
+                    if (inputs[0].value !== "") answered = true;
+                }
+                if (!answered) allAnswered = false;
+            }
+
+            const fbMain = document.getElementById(`feedback-main-${actIndex}`);
+            if (!allAnswered) {
+                fbMain.classList.remove('hidden');
+                fbMain.className = 'mt-6 p-4 rounded-lg font-medium text-sm bg-yellow-100 text-yellow-800 border border-yellow-300';
+                fbMain.innerHTML = `<span class="font-bold">⚠️ Warning:</span> Please answer all 8 questions before checking.`;
+                return;
+            }
+
+            // Checking Pass: Process answers and lock UI
+            let actScore = 0;
+            for (let qIndex = 0; qIndex < 8; qIndex++) {
+                const qData = data.questions[qIndex];
+                const inputs = document.getElementsByName(`q_${actIndex}_${qIndex}`);
+                let userVal = "";
+                
+                if (inputs[0].type === 'radio') {
+                    for (let i of inputs) {
+                        if (i.checked) userVal = i.value;
+                        i.disabled = true; // Lock
+                    }
+                    document.getElementById(`options-group-${actIndex}-${qIndex}`).classList.add('opacity-70', 'pointer-events-none');
+                } else {
+                    userVal = inputs[0].value;
+                    inputs[0].disabled = true; // Lock
+                    inputs[0].classList.add('opacity-70', 'cursor-not-allowed');
+                }
+                
+                const fbInline = document.getElementById(`fb_${actIndex}_${qIndex}`);
+                fbInline.classList.remove('hidden');
+                
+                if (userVal === qData.correct) {
+                    actScore++;
+                    fbInline.className = 'mt-4 p-3 rounded-md text-sm bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 border border-green-300 dark:border-green-800';
+                    fbInline.innerHTML = `✅ <span class="font-bold">Correct!</span>`;
+                } else {
+                    fbInline.className = 'mt-4 p-3 rounded-md text-sm bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800';
+                    fbInline.innerHTML = `❌ <span class="font-bold">Incorrect.</span> ${qData.explanation}`;
+                }
+            }
+
+            // Finalize Task State
+            taskScores[actIndex] = actScore;
+            answeredQuestions[actIndex] = true;
+            userScore += actScore; // Add to global total (out of 64)
+
+            fbMain.classList.remove('hidden');
+            fbMain.className = 'mt-6 p-4 rounded-lg font-bold text-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-brightBlue shadow-neon text-center';
+            fbMain.innerHTML = `Activity Score: <span class="text-brightBlue">${actScore} / 8</span>`;
+
+            const btn = document.getElementById(`btn-check-${actIndex}`);
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.classList.remove('hover:scale-105');
+        }
+
+        function submitTest(scroll = true) {
+            const sName = document.getElementById('student-name').value || 'Anonymous Student';
+            const sDate = document.getElementById('student-date').value || 'No Date Provided';
+
+            document.getElementById('activities-container').classList.add('hidden');
+            document.getElementById('global-next-container').classList.add('hidden');
+            
+            const dashboard = document.getElementById('results-dashboard');
+            dashboard.classList.remove('hidden');
+            
+            if(scroll) {
+                window.scrollTo({ top: dashboard.offsetTop - 50, behavior: 'smooth' });
+            }
+
+            document.getElementById('results-student-info').innerHTML = `Student: <span class="font-bold text-brightBlue">${sName}</span> | Date: ${sDate}`;
+            document.getElementById('overall-score-display').innerText = `Final Score: ${userScore}/64`;
+            
+            const scoreDisplay = document.getElementById('overall-score-display');
+            if(userScore >= 48) { scoreDisplay.classList.add('bg-green-600'); scoreDisplay.classList.remove('bg-slate-800'); } // 75%+
+            else if(userScore >= 32) { scoreDisplay.classList.add('bg-yellow-600'); scoreDisplay.classList.remove('bg-slate-800'); } // 50%+
+            else { scoreDisplay.classList.add('bg-red-600'); scoreDisplay.classList.remove('bg-slate-800'); }
+
+            const recList = document.getElementById('recommendations-list');
+            recList.innerHTML = '';
+            
+            recommendations.forEach((rec, index) => {
+                const passed = taskScores[index] >= 6; // 6 out of 8 is considered mastery
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-lg border-l-4 shadow-sm ${passed ? 'bg-green-50 dark:bg-green-900/20 border-green-500' : 'bg-red-50 dark:bg-red-900/20 border-red-500'}`;
+                
+                div.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            ${passed ? '✅' : '🎯'}
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="text-sm font-bold ${passed ? 'text-green-800 dark:text-green-300' : 'text-red-800 dark:text-red-300'}">
+                                ${passed ? 'Mastered' : 'Area for Improvement'} (Score: ${taskScores[index]}/8)
+                            </h4>
+                            <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">${rec}</p>
+                        </div>
+                    </div>
+                `;
+                recList.appendChild(div);
+            });
+
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#f1f5f9' : '#0f172a';
+            const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+
+            if (window.resultsChartInstance) {
+                window.resultsChartInstance.destroy();
+            }
+
+            const dataPoints = taskScores;
+            const labels = ['Tone', 'Vocab', 'Prove It', 'Verbs', 'Structure', 'RENNS', 'Tense', 'Mistakes'];
+
+            window.resultsChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Task Score (out of 8)',
+                        data: dataPoints,
+                        backgroundColor: dataPoints.map(val => val >= 6 ? 'rgba(0, 210, 255, 0.7)' : 'rgba(239, 68, 68, 0.7)'),
+                        borderColor: dataPoints.map(val => val >= 6 ? '#00d2ff' : '#ef4444'),
+                        borderWidth: 2,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 8,
+                            ticks: {
+                                color: textColor,
+                                stepSize: 1,
+                                callback: function(value) { return value + "/8" }
+                            },
+                            grid: { color: gridColor }
+                        },
+                        x: {
+                            ticks: { color: textColor, maxRotation: 45, minRotation: 45 },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Score: ${context.raw} / 8`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
